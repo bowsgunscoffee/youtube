@@ -92,7 +92,7 @@ CTS
 rc() { # block cut img z0 z1 x0 x1 y0 y1 -> cuts/b<B>c<C>.mp4
   local B=$1 C=$2 IMG=$3 Z0=$4 Z1=$5 X0=$6 X1=$7 Y0=$8 Y1=$9
   [ -s cuts/b${B}c${C}.mp4 ] && return 0
-  ffmpeg -y -loglevel error -i images/${IMG}_hd.png -vf "zoompan=z='$Z0+($Z1-$Z0)*on/119':x='($X0+($X1-$X0)*on/119)*(iw-iw/zoom)':y='($Y0+($Y1-$Y0)*on/119)*(ih-ih/zoom)':d=120:s=1280x720:fps=30,format=yuv420p" -frames:v 120 -c:v libx264 -preset ultrafast -crf 19 cuts/b${B}c${C}.mp4
+  ffmpeg -nostdin -y -loglevel error -i images/${IMG}_hd.png -vf "zoompan=z='$Z0+($Z1-$Z0)*on/119':x='($X0+($X1-$X0)*on/119)*(iw-iw/zoom)':y='($Y0+($Y1-$Y0)*on/119)*(ih-ih/zoom)':d=120:s=1280x720:fps=30,format=yuv420p" -frames:v 120 -c:v libx264 -preset ultrafast -crf 19 cuts/b${B}c${C}.mp4
 }
 
 mk() { convert -size 1280x720 xc:none \( -background none -font Montserrat-ExtraBold -pointsize "$3" -stroke black -strokewidth 5 -fill white -interline-spacing 12 -gravity center label:"$2" \) -gravity south -geometry +0+64 -composite "cards/$1.png"; }
